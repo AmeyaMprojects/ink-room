@@ -17,7 +17,6 @@ Stand-ins in the room are the reference for view angle and rough proportions onl
 | 01 | Basketball | straight on, seams curving | ball.png |
 | 02 | F1 car | side profile, nose right | f1.png |
 | 03 | Warriors jersey #30 | flat front | jersey.png |
-| 04 | Sneakers, pair | side, one behind the other | sneakers.png |
 | 05 | Headphones | front | headphones.png |
 
 ## 2. Room pieces

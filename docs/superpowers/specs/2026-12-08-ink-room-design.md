@@ -12,7 +12,7 @@ The prototype is the reference; the build keeps it as-is plus the tweaks below.
 
 - **Work = cartridges on a shelf.** Click one and it flies into the CRT, the camera dollies in, and the piece runs live.
   Side panel: title, kind, blurb, "Open full ↗", "← Room". Templates are zines on the lower shelf.
-- **Things to poke:** basketball bounces, F1 car drives, sneakers kick, lamp toggles, headphones toggle sound,
+- **Things to poke:** basketball bounces, F1 car drives, lamp toggles, headphones toggle sound,
   window skips an hour, the jersey (tank top, hand-lettered WARRIORS 30) sways.
 - **Notice board = About.** The camera pans to the board (board left, panel right). Links: CV site, say hi.
 - **Door = "view all"** card index. Polaroid wall = "photos soon". The "next →?" tag on the shelf shows room to grow.

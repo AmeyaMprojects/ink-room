@@ -121,7 +121,6 @@ export async function buildRoom(scene, PROJECTS, progress = () => {}) {
     ['ball', 1.0, [2.4, 0, .2], face, 'basketball', 'click: shoot'],
     ['f1', .5, [1.95, 1.63, -2.75], -.25, 'f1 car', 'click: send it'],
     ['jersey', 2.0, [-4.88, 2.3, .35], WALL, 'warriors · 30', 'never trade him'],
-    ['sneakers', .95, [-1.9, 0, 1.3], face, 'sneakers', 'click: kick'],
     ['headphones', .7, [-1.35, 1.63, -2.75], .35, 'headphones', 'click: sound on'],
     ['lamp', 1.2, [-1.75, 1.63, -3.95], .3, 'lamp', 'click: lights'],
     ['board', 1.5, [-4.88, 2.6, -1.9], WALL, 'notice board', 'about · say hi · cv'],

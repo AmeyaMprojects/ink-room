@@ -129,7 +129,6 @@ hourIn.oninput = () => { hour = +hourIn.value; hourDirty = true; wake(); };
 const act = {
   ball: u => { u.vy = 5.5; },
   f1: u => { u.drive = 1; },
-  sneakers: u => { u.kick = 1; },
   lamp: () => { room.setLamp(!room.lampIsOn()); hourDirty = true; },
   headphones: u => { u.sub = toggleSound() ? 'click: sound off' : 'click: sound on'; hovered = null; hoverDirty = true; },
   window: () => { hour = (hour + 1) % 24; hourIn.value = hour; hourDirty = true; },
@@ -176,7 +175,6 @@ function update(dt, t) {
   if (bu.vy != null) { bu.vy -= 14 * dt; ball.position.y = Math.max(0, ball.position.y + bu.vy * dt); ball.rotation.z -= dt * 6;
     if (ball.position.y === 0 && bu.vy < 0) bu.vy = Math.abs(bu.vy) > 1 ? -bu.vy * .6 : null; busy = moved = true; }
   const fu = things.f1.userData; if (fu.drive > 0) { fu.drive = Math.max(0, fu.drive - dt * .7); things.f1.position.x = fu.home.x - Math.sin((1 - fu.drive) * Math.PI) * .5; busy = moved = true; }
-  const su = things.sneakers.userData; if (su.kick > 0) { su.kick = Math.max(0, su.kick - dt * 1.5); things.sneakers.rotation.x = -Math.sin(su.kick * Math.PI) * .5; busy = moved = true; }
 
   for (const c of carts) {
     const u = c.userData;

@@ -53,19 +53,6 @@ export const SPRITES = {
       });
     }}),
 
-  sneakers: S(520,260,`
-    <g transform="translate(250 40) rotate(4)">
-      <path d="M10 180 Q8 90 70 70 L110 20 L150 30 Q170 110 240 130 Q262 140 262 170 L262 190 L10 194Z" fill="#fbf7ee"/>
-      <path d="M70 70 L110 20 L150 30 Q160 80 190 112 L100 124Z" fill="#d7261e"/>
-      <path d="M10 194 L262 190 L262 176 L10 180Z" fill="#1c1a17"/></g>
-    <g transform="translate(10 50)">
-      <path d="M10 180 Q8 90 70 70 L110 20 L150 30 Q170 110 240 130 Q262 140 262 170 L262 190 L10 194Z" fill="#fbf7ee"/>
-      <path d="M70 70 L110 20 L150 30 Q160 80 190 112 L100 124Z" fill="#d7261e"/>
-      <path d="M40 120 Q90 140 150 120" />
-      <path d="M118 46 l14 6 M112 62 l16 6 M106 78 l18 6"/>
-      <path d="M10 194 L262 190 L262 176 L10 180Z" fill="#1c1a17"/>
-      <path d="M150 150 Q200 154 240 142" stroke-width="4"/></g>`),
-
   headphones: S(320,300,`
     <path d="M60 190 Q50 40 160 36 Q270 40 260 190" stroke-width="16"/>
     <path d="M60 190 Q50 40 160 36 Q270 40 260 190" stroke="#e8742a" stroke-width="6"/>
