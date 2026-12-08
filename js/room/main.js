@@ -16,7 +16,8 @@ const progress = p => { bar.style.width = Math.round(p * 220) + 'px'; };
 $('srList').innerHTML = PROJECTS.map(p => `<li>${p.url ? `<a href="${p.url}">${p.title}</a>` : p.title} — ${p.text}</li>`).join('');
 initCursor();
 
-await document.fonts.load('700 60px Caveat').catch(() => {});
+// Fonts are nice-to-have for the hand lettering; never wait more than 2.5s for them.
+await Promise.race([document.fonts.load('700 60px Caveat').catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
 progress(.15);
 
 // ---------- renderer ----------

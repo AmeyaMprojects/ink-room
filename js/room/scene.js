@@ -6,7 +6,7 @@ import { timeOfDay } from '../time.js';
 export const INK = 0x1c1a17;
 const ramp = new THREE.DataTexture(new Uint8Array([110,110,110,255, 200,200,200,255, 255,255,255,255]), 3, 1);
 ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
-const toon = (color, map) => new THREE.MeshToonMaterial({ color, gradientMap: ramp, map });
+const toon = (color, map) => new THREE.MeshToonMaterial(map ? { color, gradientMap: ramp, map } : { color, gradientMap: ramp });
 const inkMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
 export const outlines = []; // hull meshes, jittered for the "boil"
 
@@ -24,12 +24,14 @@ function canvasTex(w, h, draw) {
 // seeded random so the room looks the same every visit
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-const loadImg = src => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; });
+// Never rejects or hangs: a sprite that fails to decode (or takes over 10s) becomes a blank cut-out, not a stuck loader.
+const loadImg = src => new Promise(ok => { const i = new Image(); const t = setTimeout(() => ok(null), 10000);
+  i.onload = () => { clearTimeout(t); ok(i); }; i.onerror = () => { clearTimeout(t); ok(null); }; i.src = src; });
 async function cutout(name, height) {
   const s = SPRITES[name], img = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.svg));
   const k = 1.5, cw = Math.round(s.w * k), ch = Math.round(s.h * k);
-  const tex = canvasTex(cw, ch, g => { g.drawImage(img, 0, 0, cw, ch); if (s.post) { g.save(); g.scale(k, k); s.post(g); g.restore(); } });
-  const backTex = canvasTex(cw, ch, g => { g.drawImage(img, 0, 0, cw, ch); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#e6dccb'; g.fillRect(0, 0, cw, ch); });
+  const tex = canvasTex(cw, ch, g => { if (img) g.drawImage(img, 0, 0, cw, ch); if (s.post) { g.save(); g.scale(k, k); s.post(g); g.restore(); } });
+  const backTex = canvasTex(cw, ch, g => { if (img) g.drawImage(img, 0, 0, cw, ch); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#e6dccb'; g.fillRect(0, 0, cw, ch); });
   const geo = new THREE.PlaneGeometry(height * cw / ch, height); geo.translate(0, height / 2, 0);
   const front = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ map: tex, gradientMap: ramp, alphaTest: .5 }));
   front.castShadow = true; front.receiveShadow = true;

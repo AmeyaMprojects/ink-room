@@ -23,6 +23,16 @@
 <link rel="modulepreload" href="lib/three.core.min.js">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/room.css">
+<script>
+  // If the room crashes or stalls while loading, offer the card index instead of a stuck loader.
+  (function(){
+    function bail(){ var l = document.getElementById('loader'); if (!l) return;
+      l.innerHTML = '<span>the room is being shy</span><a class="btn" href="work.html">see all the work →</a>'; }
+    addEventListener('error', function(e){ if (!e.filename || e.filename.indexOf(location.origin) === 0) bail(); });
+    addEventListener('unhandledrejection', bail);
+    setTimeout(bail, 15000);
+  })();
+</script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
 <body class="room">
