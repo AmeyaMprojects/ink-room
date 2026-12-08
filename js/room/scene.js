@@ -81,10 +81,12 @@ export async function buildRoom(scene, PROJECTS, progress = () => {}) {
   const body = box(1.9, 1.5, 1.5, 0xe9e1cc); body.position.y = .75; crt.add(body);
   const bezel = box(1.6, 1.2, .08, 0x2b2925); bezel.position.set(0, .8, .76); crt.add(bezel);
   const foot = box(1.1, .12, .9, 0xd8cfb8); foot.position.y = -.02; crt.add(foot);
-  const slot = box(.6, .06, .1, INK); slot.position.set(.45, .12, .76); crt.add(slot);
+  const lip = box(.5, .18, .04, 0xcfc5ac); lip.position.set(.45, .1, .76); crt.add(lip);
+  const slot = box(.36, .14, .1, INK); slot.position.set(.45, .1, .77); crt.add(slot);
   const knob = inked(new THREE.CylinderGeometry(.06, .06, .05, 16), toon(0xe8742a), .01); knob.rotation.x = Math.PI / 2; knob.position.set(-.6, .12, .77); crt.add(knob);
   crt.updateMatrixWorld();
   const screenPos = new THREE.Vector3(0, .8, .805); crt.localToWorld(screenPos);
+  const slotPos = new THREE.Vector3(.45, .1, .82); crt.localToWorld(slotPos); // centre of the slot mouth
 
   // shelf + cartridges + zines
   const shelf = new THREE.Group(); shelf.position.set(-2.6, 3.3, -4.25); scene.add(shelf);
@@ -166,5 +168,5 @@ export async function buildRoom(scene, PROJECTS, progress = () => {}) {
   }
   const setLamp = on => { lampOverride = on; };
   progress(1);
-  return { lights, carts, things, shelf, crt, screenPos, applyTime, setLamp, lampIsOn: () => lights.bulb.intensity > 0 };
+  return { lights, carts, things, shelf, crt, screenPos, slotPos, applyTime, setLamp, lampIsOn: () => lights.bulb.intensity > 0 };
 }

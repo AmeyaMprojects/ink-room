@@ -180,10 +180,14 @@ function update(dt, t) {
   for (const c of carts) {
     const u = c.userData;
     if (u.flyT == null) { const want = c === hovered ? .18 : 0; if (Math.abs(want - u.lift) > .001) { u.lift += (want - u.lift) * .2; busy = moved = true; } c.position.y = u.home.y + u.lift; c.rotation.y = u.lift * 1.2; }
-    else if (u.flyT >= 0 && u.flyT < 1) { u.flyT = reduced ? 1 : Math.min(1, u.flyT + dt * 1.4); const k = 1 - Math.pow(1 - u.flyT, 3);
-      tmpV.set(.8, 1.85, -2.6); room.shelf.worldToLocal(tmpV); c.position.lerpVectors(u.home, tmpV, k); c.position.y += Math.sin(k * Math.PI) * .8;
-      c.rotation.x = -k * Math.PI / 2; c.scale.setScalar(1 - k * .45); busy = moved = true; }
-    else if (u.flyT < 0) { c.position.lerp(u.home, .15); c.rotation.x *= .85; c.scale.lerp(ONE, .15); busy = moved = true;
+    else if (u.flyT >= 0 && u.flyT < 1) { u.flyT = reduced ? 1 : Math.min(1, u.flyT + dt * 1.1); const k = 1 - Math.pow(1 - u.flyT, 3);
+      // fly to the slot mouth (first 70%), then slide in, leaving a third sticking out
+      const SC = .5, LEN = .72 * SC, sl = room.slotPos;
+      const a = Math.min(1, u.flyT / .7), ka = 1 - Math.pow(1 - a, 3), b = Math.max(0, (u.flyT - .7) / .3), kb = b * b * (3 - 2 * b);
+      tmpV.set(sl.x, sl.y, sl.z + LEN / 2 + .12 - kb * (LEN * .67 + .12)); room.shelf.worldToLocal(tmpV);
+      c.position.lerpVectors(u.home, tmpV, ka); c.position.y += Math.sin(ka * Math.PI) * .8;
+      c.rotation.set(-ka * Math.PI / 2, 0, u.homeRot.z * (1 - ka)); c.scale.setScalar(1 - ka * (1 - SC)); busy = moved = true; }
+    else if (u.flyT < 0) { c.position.lerp(u.home, .15); c.rotation.x *= .85; c.rotation.y *= .85; c.scale.lerp(ONE, .15); busy = moved = true;
       if (c.position.distanceTo(u.home) < .01) { u.flyT = null; c.position.copy(u.home); c.rotation.copy(u.homeRot); c.scale.setScalar(1); } }
   }
 
