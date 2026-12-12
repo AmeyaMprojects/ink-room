@@ -55,3 +55,13 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 @media (max-width:767px){ .player{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto} }
 ::view-transition-group(hero){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){ .card{transition:none} ::view-transition-group(*){animation-duration:0s} }
+
+/* photos: prints on the binder page */
+.grid.prints{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));align-items:start}
+.print{all:unset;cursor:pointer;display:block;background:#fbf8f1;padding:10px 10px 0;border-radius:2px;box-shadow:0 10px 24px #0007;transform:rotate(var(--tilt));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.print img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd5c4}
+.print span{display:block;font:700 22px/1 var(--hand);color:var(--ink);text-align:center;padding:10px 4px 12px}
+.print:hover{transform:rotate(0) scale(1.03)}
+.print:focus-visible{outline:3px solid var(--orange);outline-offset:6px}
+.player img.full{object-fit:contain;background:#000}
+@media (prefers-reduced-motion:reduce){ .print{transition:none} }

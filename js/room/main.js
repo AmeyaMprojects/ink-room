@@ -109,7 +109,7 @@ function about() {
   backToRoom(); mode = 'zoom';
   const bc = things.board.position.clone().add(new THREE.Vector3(0, .75, 0));
   camTarget.look.copy(bc).add(new THREE.Vector3(0, -.25, -.75)); camTarget.pos.copy(bc).add(new THREE.Vector3(4.4, .1, .2));
-  showPanel('notice board', "Hi, I'm Ameya.", 'I make little worlds that move: generative sketches, small templates and, soon, photographs. Basketball, F1, and good headphones.',
+  showPanel('notice board', "Hi, I'm Ameya.", 'I make little worlds that move: generative sketches, small templates and photographs. Basketball, F1, and good headphones.',
     [['CV site ↗', LINKS.cv, 'fill'], ['Say hi', LINKS.hi], ['← Room', backToRoom]]);
 }
 function playProject(cart) {
@@ -134,6 +134,7 @@ const act = {
   window: () => { hour = (hour + 1) % 24; hourIn.value = hour; hourDirty = true; },
   board: () => about(),
   door: () => { location.href = 'work.html'; },
+  photos: () => { location.href = 'work.html?kind=photo'; },
 };
 $('gl').addEventListener('click', e => {
   if (mode !== 'room') return;

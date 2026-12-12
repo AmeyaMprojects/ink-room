@@ -1,5 +1,5 @@
 // Card index: every project as a trading card. Also the phone home page.
-import { PROJECTS, KINDS, LINKS } from './projects.js';
+import { PROJECTS, PHOTOS, KINDS, LINKS } from './projects.js';
 import { initCursor } from './cursor.js';
 
 const $ = id => document.getElementById(id);
@@ -18,13 +18,24 @@ if (!KINDS[kind]) kind = 'generative';
 
 function renderTabs() {
   $('tabs').innerHTML = Object.entries(KINDS).map(([k, v]) => {
-    const n = PROJECTS.filter(p => p.kind === k).length;
+    const n = k === 'photo' ? PHOTOS.length : PROJECTS.filter(p => p.kind === k).length;
     return `<button role="tab" aria-selected="${k === kind}" data-k="${k}">${v.label}<span class="c">${v.soon ? 'soon' : n}</span></button>`;
   }).join('');
   $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { kind = b.dataset.k; renderTabs(); render(); });
+  const on = $('tabs').querySelector('[aria-selected="true"]'); $('tabs').scrollLeft = on.offsetLeft - 16; // keep the open tab visible on narrow screens
+}
+
+// Photos are prints, not trading cards: white border, handwritten caption, a slight tilt each.
+function renderPhotos() {
+  $('grid').className = 'grid prints';
+  $('grid').innerHTML = PHOTOS.map((p, i) => `<button class="print" data-i="${i}" style="--tilt:${[-2.2, 1.6, -1, 2.4, -1.8, 1.1, -2.6][i % 7]}deg" aria-label="Open photo: ${p.caption}">
+      <img src="${p.thumb}" alt="${p.alt}" loading="lazy"><span>${p.caption}</span></button>`).join('');
+  $('grid').querySelectorAll('.print').forEach(el => el.addEventListener('click', () => showPhoto(+el.dataset.i, el)));
 }
 
 function render() {
+  if (kind === 'photo') return renderPhotos();
+  $('grid').className = 'grid';
   const K = KINDS[kind], list = PROJECTS.filter(p => p.kind === kind);
   const slots = Math.max(list.length + 1, 3);
   $('grid').innerHTML = Array.from({ length: slots }, (_, i) => {
@@ -56,7 +67,25 @@ function wire(el) {
 }
 
 const player = $('player'), screen = $('plScreen');
-let opener = null;
+let opener = null, photoAt = -1;
+function fillPhoto(i) {
+  photoAt = (i + PHOTOS.length) % PHOTOS.length; const p = PHOTOS[photoAt];
+  screen.innerHTML = `<img class="full" src="${p.src}" alt="${p.alt}">`;
+  $('plKind').textContent = `Photos · ${photoAt + 1} / ${PHOTOS.length}`;
+  $('plTitle').textContent = p.caption; $('plText').textContent = p.alt;
+}
+function showPhoto(i, el) {
+  opener = el;
+  const open = () => {
+    fillPhoto(i); $('plOpen').hidden = true; $('plNav').hidden = false;
+    player.hidden = false; document.body.style.overflow = 'hidden'; $('plClose').focus();
+  };
+  const img = el.querySelector('img');
+  if (document.startViewTransition && !reduced) { img.style.viewTransitionName = 'hero'; document.startViewTransition(() => { img.style.viewTransitionName = ''; open(); }); }
+  else open();
+}
+$('plPrev').onclick = () => fillPhoto(photoAt - 1);
+$('plNext').onclick = () => fillPhoto(photoAt + 1);
 function play(p, el) {
   opener = el;
   const open = () => {
@@ -64,7 +93,7 @@ function play(p, el) {
       : `<div class="static">${p.title.toUpperCase()}<br>SOON</div>`;
     $('plKind').textContent = KINDS[p.kind].label + (p.url ? ' · live' : ' · soon');
     $('plTitle').textContent = p.title; $('plText').textContent = p.text;
-    const a = $('plOpen'); a.hidden = !p.url; if (p.url) a.href = p.url;
+    const a = $('plOpen'); a.hidden = !p.url; if (p.url) a.href = p.url; $('plNav').hidden = true; photoAt = -1;
     player.hidden = false; document.body.style.overflow = 'hidden'; $('plClose').focus();
   };
   const photo = el.querySelector('.photo');
@@ -76,6 +105,11 @@ function close() {
   document.startViewTransition && !reduced ? document.startViewTransition(done) : done();
 }
 $('plClose').onclick = close;
-addEventListener('keydown', e => { if (e.key === 'Escape' && !player.hidden) close(); });
+addEventListener('keydown', e => {
+  if (player.hidden) return;
+  if (e.key === 'Escape') close();
+  else if (photoAt >= 0 && e.key === 'ArrowLeft') fillPhoto(photoAt - 1);
+  else if (photoAt >= 0 && e.key === 'ArrowRight') fillPhoto(photoAt + 1);
+});
 
 renderTabs(); render();

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { SPRITES } from '../sprites.js';
 import { timeOfDay } from '../time.js';
+import { PHOTOS } from '../projects.js';
 
 export const INK = 0x1c1a17;
 const ramp = new THREE.DataTexture(new Uint8Array([110,110,110,255, 200,200,200,255, 255,255,255,255]), 3, 1);
@@ -135,13 +136,17 @@ export async function buildRoom(scene, PROJECTS, progress = () => {}) {
   }));
   progress(.85);
 
-  // polaroid wall: where photography will live
-  const polTex = txt => canvasTex(128, 150, (g, w, h) => { g.fillStyle = '#fffdf6'; g.fillRect(0, 0, w, h); g.fillStyle = '#d9d0bd'; g.fillRect(9, 9, w - 18, h - 45);
-    if (txt) { g.fillStyle = '#1c1a17'; g.font = '700 22px Caveat'; g.textAlign = 'center'; g.fillText(txt, w / 2, h - 14); } });
+  // polaroid wall: real prints from the photo set; click goes to the Photos tab
+  const wallPhotos = PHOTOS.slice(0, 5), wallImgs = await Promise.all(wallPhotos.map(p => loadImg(p.thumb)));
+  const polTex = (img, txt) => canvasTex(256, 300, (g, w, h) => { g.fillStyle = '#fffdf6'; g.fillRect(0, 0, w, h);
+    const pw = w - 30, ph = h - 92; g.fillStyle = '#d9d0bd'; g.fillRect(15, 15, pw, ph);
+    if (img) { const k = Math.max(pw / img.width, ph / img.height), sw = pw / k, sh = ph / k; // cover-crop into the window
+      g.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 15, 15, pw, ph); }
+    if (txt) { g.fillStyle = '#1c1a17'; g.font = '700 40px Caveat'; g.textAlign = 'center'; g.fillText(txt, w / 2, h - 28); } });
   const pw = new THREE.Group(); pw.position.set(-4.88, 3.0, 2.5); pw.rotation.y = WALL; scene.add(pw);
-  [[-.8, .35, -.08, 'photos soon'], [.3, .6, .06], [1.2, .2, -.04], [-.3, -.75, .05], [.8, -.7, -.06]]
-    .forEach(([x, y, r, t]) => { const pf = box(.8, .95, .04, 0xffffff, polTex(t)); pf.position.set(x, y, 0); pf.rotation.z = r; pw.add(pf); });
-  Object.assign(pw.userData, { name: 'photos', tag: 'photo wall', sub: 'photography lands here', sway: 0, swayV: 0, home: pw.position.clone() });
+  [[-.8, .35, -.08], [.3, .6, .06], [1.2, .2, -.04], [-.3, -.75, .05], [.8, -.7, -.06]]
+    .forEach(([x, y, r], i) => { const pf = box(.8, .95, .04, 0xffffff, polTex(wallImgs[i], wallPhotos[i]?.caption)); pf.position.set(x, y, 0); pf.rotation.z = r; pw.add(pf); });
+  Object.assign(pw.userData, { name: 'photos', tag: 'photo wall', sub: 'click: see the photos', sway: 0, swayV: 0, home: pw.position.clone() });
   things.photos = pw;
 
   lights.bulb = new THREE.PointLight(0xffc27a, 0, 3.6, 1.8); lights.bulb.position.set(-1.6, 2.6, -3.3); scene.add(lights.bulb);

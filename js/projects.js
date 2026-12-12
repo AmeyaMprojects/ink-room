@@ -28,8 +28,20 @@ export const PROJECTS = [
 export const KINDS = {
   generative: { label: 'Generative', team: '#ffc72c', ink: '#1c1a17' },
   template: { label: 'Templates', team: '#1d428a', ink: '#f1ebdd' },
-  photo: { label: 'Photos', team: '#9a9184', ink: '#fff', soon: true },
+  photo: { label: 'Photos', team: '#9a9184', ink: '#fff' },
 };
+
+// Photographs: shown as prints. src is the full-size file, thumb the small one for grids and the room wall.
+const ph = (id, caption, alt) => ({ id, caption, alt, src: `img/photos/${id}.jpg`, thumb: `img/photos/${id}-s.jpg` });
+export const PHOTOS = [
+  ph('thumbs-up', 'thumbs up', 'Instant-film portrait in an orange t-shirt, giving a thumbs up against a cream wall.'),
+  ph('point-and-shoot', 'point & shoot', 'Instant-film portrait in a red t-shirt, one eye hidden behind a small silver point-and-shoot camera.'),
+  ph('pink-hood', 'pink hood', 'A figure in a white hooded suit glowing magenta against black, the face half lost in shadow.'),
+  ph('mirror', 'mirror, flowers', 'Self-portrait in a store mirror with the camera raised, framed by red and orange artificial flowers.'),
+  ph('aviators', 'aviators', 'Portrait in blue mirrored aviators and a black t-shirt, leaning back against a wooden booth.'),
+  ph('flower-aisle', 'yellow aisle', 'Bins of yellow artificial poppies in front of pink, cream and crimson flowers under warm store light.'),
+  ph('roses', 'peach & white', 'A wall of peach and white artificial roses with small white star flowers, lit warm.'),
+];
 
 export const LINKS = {
   cv: 'https://ameyamprojects.github.io/',
