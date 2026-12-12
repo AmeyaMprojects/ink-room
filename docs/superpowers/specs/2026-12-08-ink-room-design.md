@@ -44,10 +44,10 @@ The prototype is the reference; the build keeps it as-is plus the tweaks below.
 ## Content
 | Project | Kind | URL |
 |---|---|---|
-| Fathom | generative | ameyamprojects.github.io/fathom-aquarium-claude |
-| Bloom Field | generative | ameyamprojects.github.io/bloom-field-site-claude |
-| Orrery | generative | ameyamprojects.github.io/space-aquarium-site-claude |
-| Night Cities | generative | ameyamprojects.github.io/night-cities-site-claude |
+| Fathom | generative | ameyamprojects.github.io/fathom-aquarium |
+| Bloom Field | generative | ameyamprojects.github.io/bloom-field |
+| Orrery | generative | ameyamprojects.github.io/space-aquarium |
+| Night Cities | generative | ameyamprojects.github.io/night-cities |
 | Prom? / Recipe Binder / Diary | template | not hosted yet: zines say "soon" |
 
 ## Tech
@@ -63,4 +63,4 @@ The binder lives on as the "view all" index and the phone layout.
 
 ## Done means
 Desktop and 320 px verified in a browser. No console errors. Smooth on a low-power Mac. Nothing published without asking.
-Publishing would be a new GitHub Pages repo, named per the `-claude` rule (proposed: `ink-room-site-claude`).
+Publishing is a GitHub Pages repo named `ink-room`.
