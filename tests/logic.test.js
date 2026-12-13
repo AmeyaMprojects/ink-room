@@ -32,7 +32,7 @@ test('timeOfDay wraps', () => assert.deepEqual(timeOfDay(24.2), timeOfDay(0.2)))
 test('photos have alt text and both image sizes on disk', async () => {
   const { PHOTOS } = await import('../js/projects.js');
   const { existsSync } = await import('node:fs');
-  assert.ok(PHOTOS.length >= 7);
+  assert.ok(PHOTOS.length >= 11);
   assert.equal(new Set(PHOTOS.map(p => p.id)).size, PHOTOS.length);
   for (const p of PHOTOS) {
     assert.ok(p.alt && p.alt.length > 10, p.id + ' alt');

@@ -41,6 +41,10 @@ export const PHOTOS = [
   ph('aviators', 'aviators', 'Portrait in blue mirrored aviators and a black t-shirt, leaning back against a wooden booth.'),
   ph('flower-aisle', 'yellow aisle', 'Bins of yellow artificial poppies in front of pink, cream and crimson flowers under warm store light.'),
   ph('roses', 'peach & white', 'A wall of peach and white artificial roses with small white star flowers, lit warm.'),
+  ph('hill-sunburst', 'sunburst', 'The sun breaking into rays over hazy hills, seen from a rocky hilltop with one small tree on the ridge.'),
+  ph('green-river', 'green water', 'Still emerald river water mirroring a forested cliff, the edge of a wooden boat in the corner.'),
+  ph('ridge-sunset', 'last light', 'A red sun setting between hills, framed by a lichen-covered boulder and a grassy, rocky slope.'),
+  ph('falls', 'the falls', 'A waterfall stepping down through dark rock ledges into a narrow gorge, jungle above.'),
 ];
 
 export const LINKS = {
